@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto — Ámbar Café</title>
+  <meta name="description" content="Escríbenos, conoce nuestro horario y resuelve tus dudas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <div class="nav__izq">
+      <button type="button" class="nav__atras" id="btnAtras" aria-label="Volver a la página anterior" title="Volver"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="index.html" class="nav__logo">ÁMBAR <b>CAFÉ</b></a>
+    </div>
+    <nav class="nav__links" id="navLinks" aria-label="Principal"><a href="index.html?portada" class="nav__portada">Portada</a><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html" class="activo" aria-current="page">Contacto</a></nav>
+    <a class="btn btn--primario btn--chico" id="navCta" href="registro.html">Pedir ahora</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-hero pagina-hero--foto" style="--foto:url('../img/hero-contacto.jpeg'),url('../img/inicio4.jpeg')">
+      <span class="etiqueta">Contacto</span>
+      <h1 class="titular" data-texto="HABLEMOS."></h1>
+      <p>¿Una duda, un pedido para tu oficina o una sugerencia? Cuéntanos.</p>
+    </section>
+    <section class="seccion dos-col dos-col--alto">
+      <form id="formContacto" class="panel" novalidate>
+        <div class="campo"><label for="cNombre">Nombre</label><input id="cNombre" autocomplete="name" required><small class="error" id="ecNombre" role="alert"></small></div>
+        <div class="campo"><label for="cCorreo">Correo</label><input id="cCorreo" type="email" autocomplete="email" required><small class="error" id="ecCorreo" role="alert"></small></div>
+        <div class="campo"><label for="cAsunto">Asunto</label>
+          <select id="cAsunto"><option>Consulta general</option><option>Pedido grande / eventos</option><option>Sugerencia</option><option>Reclamo</option></select></div>
+        <div class="campo"><label for="cMensaje">Mensaje</label><textarea id="cMensaje" rows="5" required></textarea><small class="error" id="ecMensaje" role="alert"></small></div>
+        <button class="btn btn--primario" type="submit">Enviar mensaje</button>
+        <p class="exito" id="okContacto" hidden>¡Gracias! Recibimos tu mensaje y te responderemos pronto.</p>
+      </form>
+      <aside class="panel info">
+        <h3>Visítanos</h3>
+        <p>Calle 50, Ciudad de Panamá<br>Panamá</p>
+        <h3>Horario</h3>
+        <table class="horario"><tr><td>Lunes a viernes</td><td>7:00 – 19:00</td></tr><tr><td>Sábado</td><td>8:00 – 20:00</td></tr><tr><td>Domingo</td><td>9:00 – 16:00</td></tr></table>
+        <h3>Escríbenos</h3>
+        <p>hola@ambarcafe.example<br>+507 6000-0000</p>
+        <div class="mapa" role="img" aria-label="Ubicación aproximada en Ciudad de Panamá"><span>📍 Calle 50</span></div>
+      </aside>
+    </section>
+
+    <section class="seccion reveal">
+      <span class="etiqueta">Preguntas frecuentes</span>
+      <h2 class="titular titular--chico">PREGUNTAS.</h2>
+      <div class="faq">
+        <details><summary>¿Cómo hago un pedido?</summary><p>Crea tu cuenta, entra a “Pedir ahora”, personaliza tu bebida y confirma. Verás el tiempo estimado y el estado de tu pedido.</p></details>
+        <details><summary>¿Puedo cambiar el tipo de leche?</summary><p>Sí. Tenemos leche entera, deslactosada, de avena y de almendra. Las vegetales tienen un pequeño costo extra.</p></details>
+        <details><summary>¿Cómo se calcula el tiempo estimado?</summary><p>Sumamos el tiempo de preparación de cada producto, los extras y una espera mínima de cola.</p></details>
+        <details><summary>¿Tienen opciones sin cafeína?</summary><p>Podemos preparar varias bebidas con café descafeinado. Indícalo en las notas del pedido.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div><span class="nav__logo">ÁMBAR <b>CAFÉ</b></span><p>Café de especialidad, tostado cada semana.</p></div>
+    <div class="pie__col"><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="registro.html">Mi cuenta</a></div>
+    <small>KEILA HURTADO · CRISTIAN MADRID · Panamá, 2026</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contacto.js"></script>
+</body>
+</html>

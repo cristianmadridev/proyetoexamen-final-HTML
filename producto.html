@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Producto — Ámbar Café</title>
+  <meta name="description" content="Detalle del producto de Ámbar Café.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <div class="nav__izq">
+      <button type="button" class="nav__atras" id="btnAtras" aria-label="Volver a la página anterior" title="Volver"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="index.html" class="nav__logo">ÁMBAR <b>CAFÉ</b></a>
+    </div>
+    <nav class="nav__links" id="navLinks" aria-label="Principal"><a href="index.html?portada" class="nav__portada">Portada</a><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+    <a class="btn btn--primario btn--chico" id="navCta" href="registro.html">Pedir ahora</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion producto pt-nav">
+      <div class="dos-col dos-col--alto" id="ficha"></div>
+    </section>
+    <section class="seccion" id="secRel">
+      <span class="etiqueta">También te puede gustar</span>
+      <div class="tarjetas" id="relacionados"></div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div><span class="nav__logo">ÁMBAR <b>CAFÉ</b></span><p>Café de especialidad, tostado cada semana.</p></div>
+    <div class="pie__col"><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="registro.html">Mi cuenta</a></div>
+    <small>KEILA HURTADO · CRISTIAN MADRID · Panamá, 2026</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/producto.js"></script>
+</body>
+</html>

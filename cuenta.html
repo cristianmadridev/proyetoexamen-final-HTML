@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta — Ámbar Café</title>
+  <meta name="description" content="Tu perfil e historial de pedidos en Ámbar Café.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <div class="nav__izq">
+      <button type="button" class="nav__atras" id="btnAtras" aria-label="Volver a la página anterior" title="Volver"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="index.html" class="nav__logo">ÁMBAR <b>CAFÉ</b></a>
+    </div>
+    <nav class="nav__links" id="navLinks" aria-label="Principal"><a href="index.html?portada" class="nav__portada">Portada</a><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+    <a class="btn btn--primario btn--chico" id="navCta" href="registro.html">Pedir ahora</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-hero pagina-hero--chico">
+      <span class="etiqueta">Mi cuenta</span>
+      <h1 class="titular">HOLA, <span id="cNombreTit"></span>.</h1>
+    </section>
+    <section class="seccion pedido">
+      <form id="formPerfil" class="panel" novalidate>
+        <h2 class="subtitulo">Mi perfil</h2>
+        <div class="campo"><label for="perNombre">Nombre completo</label><input id="perNombre" autocomplete="name"><small class="error" id="ePerNombre" role="alert"></small></div>
+        <div class="campo"><label for="perCorreo">Correo</label><input id="perCorreo" disabled></div>
+        <button class="btn btn--primario" type="submit">Guardar cambios</button>
+      </form>
+      <aside class="panel">
+        <h2 class="subtitulo">Mis pedidos</h2>
+        <p class="texto" id="sinHist">Todavía no has hecho pedidos.</p>
+        <ul class="lineas" id="hist"></ul>
+        <a class="btn btn--borde" href="seguimiento.html">Ver seguimiento del último</a>
+      </aside>
+    </section>
+    <section class="seccion fila">
+      <button class="btn btn--borde" id="btnSalir" type="button">Cerrar sesión</button>
+      <button class="btn btn--peligro" id="btnBorrar" type="button">Eliminar mi cuenta</button>
+    </section>
+  </main>
+  <footer class="pie">
+    <div><span class="nav__logo">ÁMBAR <b>CAFÉ</b></span><p>Café de especialidad, tostado cada semana.</p></div>
+    <div class="pie__col"><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="registro.html">Mi cuenta</a></div>
+    <small>KEILA HURTADO · CRISTIAN MADRID · Panamá, 2026</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cuenta.js"></script>
+</body>
+</html>

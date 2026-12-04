@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pago — Ámbar Café</title>
+  <meta name="description" content="Revisa tu pedido y elige cómo pagar al recoger.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <div class="nav__izq">
+      <button type="button" class="nav__atras" id="btnAtras" aria-label="Volver a la página anterior" title="Volver"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="index.html" class="nav__logo">ÁMBAR <b>CAFÉ</b></a>
+    </div>
+    <nav class="nav__links" id="navLinks" aria-label="Principal"><a href="index.html?portada" class="nav__portada">Portada</a><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+    <a class="btn btn--primario btn--chico" id="navCta" href="registro.html">Pedir ahora</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-hero pagina-hero--chico">
+      <span class="etiqueta">Paso final</span>
+      <h1 class="titular" data-texto="CASI LISTO."></h1>
+      <p>Revisa tu pedido, dinos cómo te llamamos y elige cómo pagar al recoger.</p>
+    </section>
+    <section class="seccion pedido">
+      <form id="formPago" class="panel" novalidate>
+        <h2 class="subtitulo">Datos de retiro</h2>
+        <div class="campo"><label for="pNombre">Nombre para llamarte</label><input id="pNombre" maxlength="30"><small class="error" id="ePNombre" role="alert"></small></div>
+        <div class="campo"><label for="pHora">¿Cuándo lo recoges?</label>
+          <select id="pHora"><option value="0">Lo antes posible</option><option value="15">En 15 minutos</option><option value="30">En 30 minutos</option></select></div>
+        <fieldset class="opciones-pago">
+          <legend>Método de pago</legend>
+          <label><input type="radio" name="pago" value="caja" checked><span>Efectivo en caja</span></label>
+          <label><input type="radio" name="pago" value="tarjeta"><span>Tarjeta al recoger</span></label>
+          <label><input type="radio" name="pago" value="yappy"><span>Yappy</span></label>
+        </fieldset>
+        <p class="nota" id="infoPago"></p>
+        <button class="btn btn--primario btn--ancho" type="submit">Confirmar pedido</button>
+        <p class="nota"><a class="enlace" href="pedido.html">← Volver a editar mi pedido</a></p>
+      </form>
+      <aside class="panel resumen">
+        <h2 class="subtitulo">Tu pedido</h2>
+        <ul class="lineas" id="pLineas"></ul>
+        <dl class="totales">
+          <div><dt>Subtotal</dt><dd id="pSub"></dd></div>
+          <div class="desc" id="pFilaDesc" hidden><dt>Descuento</dt><dd id="pDesc"></dd></div>
+          <div><dt>ITBMS (7 %)</dt><dd id="pImp"></dd></div>
+          <div class="total"><dt>Total</dt><dd id="pTot"></dd></div>
+          <div class="tiempo"><dt>⏱ Tiempo estimado</dt><dd id="pMin"></dd></div>
+        </dl>
+      </aside>
+    </section>
+  </main>
+  <footer class="pie">
+    <div><span class="nav__logo">ÁMBAR <b>CAFÉ</b></span><p>Café de especialidad, tostado cada semana.</p></div>
+    <div class="pie__col"><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="registro.html">Mi cuenta</a></div>
+    <small>KEILA HURTADO · CRISTIAN MADRID · Panamá, 2026</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/pago.js"></script>
+</body>
+</html>

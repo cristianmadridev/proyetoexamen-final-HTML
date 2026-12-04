@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosotros — Ámbar Café</title>
+  <meta name="description" content="La historia, los valores y el equipo detrás de Ámbar Café.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <div class="nav__izq">
+      <button type="button" class="nav__atras" id="btnAtras" aria-label="Volver a la página anterior" title="Volver"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="index.html" class="nav__logo">ÁMBAR <b>CAFÉ</b></a>
+    </div>
+    <nav class="nav__links" id="navLinks" aria-label="Principal"><a href="index.html?portada" class="nav__portada">Portada</a><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html" class="activo" aria-current="page">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+    <a class="btn btn--primario btn--chico" id="navCta" href="registro.html">Pedir ahora</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="contenido">
+<section class="pagina-hero pagina-hero--foto" style="--foto:url('../img/nosotros-fondo.jpeg'),url('../img/inicio3.jpeg')">
+      <span class="etiqueta">Nosotros</span>
+      <h1 class="titular" data-texto="HISTORIA EN CADA TAZA."></h1>
+      <p>Ámbar nació de una idea simple: que un buen café no debería ser complicado ni lejano.</p>
+    </section>
+    <section class="seccion dos-col reveal">
+      <div class="foto-slot" style="--foto:url('../img/nosotros.jpeg'),url('../img/nosotros.svg')" role="img" aria-label="Interior de la cafetería"></div>
+      <div>
+        <span class="etiqueta">Quiénes somos</span>
+        <h2 class="titular titular--chico">DEL GRANO A TU MESA.</h2>
+        <p class="texto">Somos una cafetería de especialidad en Panamá. Seleccionamos granos de fincas de altura, los tostamos cada semana y los preparamos con precisión, para que cada taza tenga el mismo cuidado que el primer día.</p>
+        <p class="texto">Creemos en la trazabilidad, en pagar precios justos a los productores y en que pedir tu café sea tan fácil como elegirlo: por eso creamos un sistema de pedidos donde tú personalizas tu receta y ves cuánto falta para recogerla.</p>
+      </div>
+    </section>
+
+    <section class="numeros reveal">
+      <span class="etiqueta">En cifras</span>
+      <div class="numeros__grid">
+        <div><strong data-cuenta="12">0</strong><span>Orígenes seleccionados</span></div>
+        <div><strong data-cuenta="3">0</strong><span>Tuestes por semana</span></div>
+        <div><strong data-cuenta="18" data-sufijo=" h">0</strong><span>De extracción en frío</span></div>
+        <div><strong data-cuenta="100" data-sufijo="%">0</strong><span>Café de especialidad</span></div>
+      </div>
+    </section>
+
+    <section class="seccion reveal">
+      <span class="etiqueta">Lo que nos mueve</span>
+      <h2 class="titular titular--chico">NUESTROS VALORES.</h2>
+      <div class="tarjetas">
+        <article class="tarjeta tarjeta--texto"><h3>Origen</h3><p>Granos de fincas de altura, con productores que conocemos por nombre.</p></article>
+        <article class="tarjeta tarjeta--texto"><h3>Precisión</h3><p>Temperatura, tiempo y molienda medidos. El detalle hace la diferencia.</p></article>
+        <article class="tarjeta tarjeta--texto"><h3>Cercanía</h3><p>Un lugar donde te sientes bienvenida y tu pedido se hace a tu manera.</p></article>
+      </div>
+    </section>
+
+    <section class="seccion reveal">
+      <span class="etiqueta">Camino recorrido</span>
+      <h2 class="titular titular--chico">LÍNEA DE TIEMPO.</h2>
+      <ol class="linea-tiempo">
+        <li><b>2022</b><span>Primeras pruebas de tueste en casa y selección de origen.</span></li>
+        <li><b>2024</b><span>Abrimos el primer local con barra de espresso y cold brew.</span></li>
+        <li><b>2025</b><span>Lanzamos los pedidos en línea con recetas personalizadas.</span></li>
+        <li><b>2026</b><span>Sitio web nuevo y seguimiento del pedido en tiempo real.</span></li>
+      </ol>
+    </section>
+
+    <section class="seccion reveal">
+      <span class="etiqueta">Equipo</span>
+      <h2 class="titular titular--chico">LAS PERSONAS.</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><div class="tarjeta__img" style="--foto:url('../img/equipo1.jpg'),url('../img/equipo1.svg')"></div><h3>Nombre Apellido</h3><p>Fundadora y maestra tostadora</p></article>
+        <article class="tarjeta"><div class="tarjeta__img" style="--foto:url('../img/equipo2.jpg'),url('../img/equipo2.svg')"></div><h3>Nombre Apellido</h3><p>Jefe de barra</p></article>
+        <article class="tarjeta"><div class="tarjeta__img" style="--foto:url('../img/equipo3.jpg'),url('../img/equipo3.svg')"></div><h3>Nombre Apellido</h3><p>Atención al cliente</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div><span class="nav__logo">ÁMBAR <b>CAFÉ</b></span><p>Café de especialidad, tostado cada semana.</p></div>
+    <div class="pie__col"><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="registro.html">Mi cuenta</a></div>
+    <small>KEILA HURTADO · CRISTIAN MADRID · Panamá, 2026</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>

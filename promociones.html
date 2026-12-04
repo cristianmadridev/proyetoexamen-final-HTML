@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promociones — Ámbar Café</title>
+  <meta name="description" content="Promociones de temporada de Ámbar Café: bebidas navideñas y cupón de descuento.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <div class="nav__izq">
+      <button type="button" class="nav__atras" id="btnAtras" aria-label="Volver a la página anterior" title="Volver"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="index.html" class="nav__logo">ÁMBAR <b>CAFÉ</b></a>
+    </div>
+    <nav class="nav__links" id="navLinks" aria-label="Principal"><a href="index.html?portada" class="nav__portada">Portada</a><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="promociones.html" class="activo" aria-current="page">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+    <a class="btn btn--primario btn--chico" id="navCta" href="registro.html">Pedir ahora</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-hero pagina-hero--navidad pagina-hero--foto" style="--foto:url('../img/hero-promociones.jpeg'),url('../img/hero-promociones.jpeg')">
+      <div class="nieve" aria-hidden="true"></div>
+      <span class="etiqueta">Promociones de temporada · Navidad 2026</span>
+      <h1 class="titular" data-texto="SABORES DE NAVIDAD."></h1>
+      <p>Cinco bebidas de temporada, hechas solo hasta el 6 de enero. Pídelas con tu cupón y ahorra.</p>
+      <div class="cuenta-regresiva" id="cuenta" aria-live="off">
+        <div><strong id="cdDias">0</strong><span>días</span></div>
+        <div><strong id="cdHoras">0</strong><span>horas</span></div>
+        <div><strong id="cdMin">0</strong><span>min</span></div>
+        <div><strong id="cdSeg">0</strong><span>seg</span></div>
+      </div>
+      <p class="cuenta-texto" id="cdTexto">para Navidad</p>
+    </section>
+
+    <section class="seccion reveal">
+      <div class="cupon-banner panel">
+        <div>
+          <span class="etiqueta">Cupón de temporada</span>
+          <h2 class="titular titular--chico">10 % EN BEBIDAS NAVIDEÑAS.</h2>
+          <p class="texto">Aplica a todas las bebidas de la sección Navidad. Vigente hasta el <b id="vigencia">6 de enero de 2027</b>.</p>
+        </div>
+        <div class="cupon-banner__codigo">
+          <code id="codigoCupon">NAVIDAD10</code>
+          <button class="btn btn--borde btn--chico" id="btnCopiar" type="button">Copiar código</button>
+          <a class="btn btn--primario btn--chico" id="btnUsar" href="pedido.html">Usar en mi pedido</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion reveal">
+      <span class="etiqueta">Solo por temporada</span>
+      <h2 class="titular titular--chico">BEBIDAS NAVIDEÑAS.</h2>
+      <div id="catalogo"></div>
+    </section>
+
+    <section class="seccion reveal">
+      <span class="etiqueta">Cómo aprovecharlo</span>
+      <h2 class="titular titular--chico">EN TRES PASOS.</h2>
+      <div class="tarjetas">
+        <article class="tarjeta tarjeta--texto"><h3>1 · Elige</h3><p>Escoge una o más bebidas navideñas y personalízalas a tu gusto.</p></article>
+        <article class="tarjeta tarjeta--texto"><h3>2 · Aplica el cupón</h3><p>Escribe <b>NAVIDAD10</b> en tu pedido y verás el descuento al instante.</p></article>
+        <article class="tarjeta tarjeta--texto"><h3>3 · Recoge</h3><p>Paga al recoger y sigue el tiempo estimado de tu pedido.</p></article>
+      </div>
+      <p class="nota">El descuento aplica solo a las bebidas de la sección Navidad. Promociones sujetas a cambios por temporada.</p>
+    </section>
+  </main>
+  <footer class="pie">
+    <div><span class="nav__logo">ÁMBAR <b>CAFÉ</b></span><p>Café de especialidad, tostado cada semana.</p></div>
+    <div class="pie__col"><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="registro.html">Mi cuenta</a></div>
+    <small>KEILA HURTADO · CRISTIAN MADRID · Panamá, 2026</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/promociones.js"></script>
+</body>
+</html>

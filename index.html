@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ámbar Café — El arte del café de especialidad</title>
+  <meta name="description" content="Ámbar Café: café de especialidad, tostado semanal y pedidos personalizados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bloqueado">
+
+  <!-- PANTALLA DE BIENVENIDA = portada: bebida, listón dorado, anillo de leche.
+       Fotos de fondo opcionales (js/config.js → bienvenida) y foto de la bebida (js/config.js → portada) -->
+  <div class="bienvenida" id="bienvenida">
+    <div class="bienvenida__fondos" id="bienvFondos"></div>
+    <div class="bienvenida__velo"></div>
+    <video class="bienvenida__video" id="bienvVideo" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="humo-capa" id="humoBienv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <radialGradient id="granoG" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#8a5226"/><stop offset="1" stop-color="#2a1408"/></radialGradient>
+          <symbol id="grano" viewBox="-30 -20 60 40"><ellipse rx="26" ry="17" fill="url(#granoG)"/><path d="M-24 2 Q0 -12 24 2" stroke="#150a04" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-9" cy="-7" rx="9" ry="3.5" fill="#fff" opacity=".18"/></symbol>
+          <symbol id="hielo" viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="11" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M15 17 L31 12" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" stroke-linecap="round"/><path d="M44 40 L40 48" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></symbol>
+        </defs>
+      </svg>
+    <div class="portada__sticky" id="portadaStage">
+        <div class="portada__fondo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span class="portada__mesa"></span></div>
+
+        <div class="portada__marca nav__logo">ÁMBAR <b>CAFÉ</b></div>
+        <div class="portada__titulo par" data-prof="-10">
+          <h1 class="serif"><span class="l1">Colección</span><span class="l2">Ámbar</span></h1>
+        </div>
+
+        <div class="escenario" id="escenario">
+          <svg class="anillos anillos--atras" viewBox="0 0 1000 700" aria-hidden="true">
+            <defs>
+              <linearGradient id="oro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a14"/><stop offset=".25" stop-color="#f6d27a"/><stop offset=".5" stop-color="#c8923a"/><stop offset=".75" stop-color="#fff0b0"/><stop offset="1" stop-color="#9a6a1c"/></linearGradient>
+              <filter id="salpica" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".018 .05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter>
+              <clipPath id="mitadAtras"><rect x="0" y="0" width="1000" height="388"/></clipPath>
+              <clipPath id="mitadFrente"><rect x="0" y="388" width="1000" height="312"/></clipPath>
+              <g id="anillos">
+                <g transform="rotate(-13 500 388)">
+                  <ellipse class="leche" cx="500" cy="388" rx="338" ry="82" fill="none" stroke="#d8c2a0" stroke-width="38" stroke-linecap="round" stroke-dasharray="760 150 340 210" filter="url(#salpica)" opacity=".55"/>
+                  <ellipse class="leche" cx="500" cy="388" rx="338" ry="82" fill="none" stroke="#fff8ec" stroke-width="28" stroke-linecap="round" stroke-dasharray="760 150 340 210" filter="url(#salpica)"/>
+                  <g fill="#fff8ec"><circle cx="150" cy="330" r="9"/><circle cx="118" cy="372" r="5"/><circle cx="860" cy="420" r="10"/><circle cx="892" cy="380" r="5"/><circle cx="640" cy="470" r="7"/><circle cx="330" cy="300" r="6"/><circle cx="760" cy="300" r="5"/></g>
+                </g>
+                <g transform="rotate(-20 500 388)">
+                  <ellipse class="listón" cx="500" cy="388" rx="392" ry="112" fill="none" stroke="#5b3a0c" stroke-width="46" stroke-linecap="round" stroke-dasharray="1100 200 520 160" opacity=".45"/>
+                  <ellipse class="listón" cx="500" cy="388" rx="392" ry="112" fill="none" stroke="url(#oro)" stroke-width="34" stroke-linecap="round" stroke-dasharray="1100 200 520 160"/>
+                  <ellipse class="listón" cx="500" cy="386" rx="392" ry="110" fill="none" stroke="#fff6d6" stroke-opacity=".85" stroke-width="5" stroke-linecap="round" stroke-dasharray="1100 200 520 160"/>
+                </g>
+              </g>
+            </defs>
+            <g clip-path="url(#mitadAtras)"><g class="anillos__g"><use href="#anillos"/></g></g>
+          </svg>
+
+          <div class="vaso par" data-prof="14" id="vaso">
+            <div class="vapor-vaso" aria-hidden="true"><i></i><i></i><i></i></div>
+            <svg class="vaso-svg" viewBox="0 0 260 480" role="img" aria-label="Latte en vaso de doble pared">
+              <defs>
+                <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1c0b"/><stop offset=".22" stop-color="#7a4a22"/><stop offset=".38" stop-color="#c79660"/><stop offset=".5" stop-color="#f1dcbc"/><stop offset="1" stop-color="#fbefdb"/></linearGradient>
+                <linearGradient id="sombraH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+                <clipPath id="cuerpo"><path d="M32 46 H228 L214 438 Q130 462 46 438 Z"/></clipPath>
+              </defs>
+              <ellipse cx="130" cy="456" rx="104" ry="13" fill="#000" opacity=".55"/>
+              <g clip-path="url(#cuerpo)"><rect x="20" y="40" width="220" height="430" fill="url(#liq)"/><rect x="20" y="40" width="220" height="430" fill="url(#sombraH)"/></g>
+              <ellipse cx="130" cy="48" rx="98" ry="15" fill="#f3e1c4"/><ellipse cx="130" cy="48" rx="87" ry="11" fill="#d9b27c"/>
+              <path d="M130 40 C106 34 98 52 130 58 C162 52 154 34 130 40Z" fill="#fff4e2"/><path d="M130 44 V57 M120 46 Q130 50 140 46" stroke="#d9b27c" stroke-width="2" fill="none"/>
+              <path d="M32 46 H228 L214 438 Q130 462 46 438 Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+              <path d="M45 54 H215 L203 426 Q130 446 57 426 Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+              <path d="M50 74 L63 408" stroke="#fff" stroke-opacity=".5" stroke-width="11" stroke-linecap="round"/><path d="M207 84 L198 396" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="130" cy="46" rx="98" ry="15" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2.5"/>
+            </svg>
+          </div>
+
+          <svg class="anillos anillos--frente" viewBox="0 0 1000 700" aria-hidden="true">
+            <g clip-path="url(#mitadFrente)"><g class="anillos__g"><use href="#anillos"/></g></g>
+          </svg>
+
+          <svg class="flota" style="--x:12%;--y:20%;--dx:-170;--dy:-70;--r:20;--s:1;--t:7s;width:clamp(26px,4vw,52px)"><use href="#grano"/></svg>
+          <svg class="flota" style="--x:86%;--y:16%;--dx:150;--dy:-80;--r:-30;--s:1.2;--t:8s;width:clamp(26px,4vw,52px)"><use href="#grano"/></svg>
+          <svg class="flota" style="--x:20%;--y:82%;--dx:-140;--dy:80;--r:50;--s:.9;--t:6s;width:clamp(26px,4vw,52px)"><use href="#grano"/></svg>
+          <svg class="flota" style="--x:80%;--y:80%;--dx:170;--dy:70;--r:-10;--s:1.1;--t:9s;width:clamp(26px,4vw,52px)"><use href="#grano"/></svg>
+          <svg class="flota" style="--x:94%;--y:50%;--dx:190;--dy:10;--r:70;--s:.8;--t:7.5s;width:clamp(26px,4vw,52px)"><use href="#grano"/></svg>
+          <svg class="flota" style="--x:6%;--y:55%;--dx:-190;--dy:20;--r:-40;--s:1;--t:6.5s;width:clamp(26px,4vw,52px)"><use href="#grano"/></svg>
+          <svg class="flota" style="--x:62%;--y:6%;--dx:60;--dy:-120;--r:15;--s:.8;--t:8.5s;width:clamp(26px,4vw,52px)"><use href="#grano"/></svg>
+          <svg class="flota" style="--x:38%;--y:94%;--dx:-40;--dy:110;--r:-60;--s:.9;--t:7s;width:clamp(26px,4vw,52px)"><use href="#grano"/></svg>
+          <svg class="flota" style="--x:73%;--y:28%;--dx:120;--dy:-60;--r:25;--s:1;--t:7s;width:clamp(34px,5vw,66px)"><use href="#hielo"/></svg>
+          <svg class="flota" style="--x:28%;--y:30%;--dx:-130;--dy:-50;--r:-18;--s:.9;--t:8s;width:clamp(34px,5vw,66px)"><use href="#hielo"/></svg>
+          <svg class="flota" style="--x:68%;--y:72%;--dx:120;--dy:90;--r:40;--s:1.1;--t:6.5s;width:clamp(34px,5vw,66px)"><use href="#hielo"/></svg>
+          <svg class="flota" style="--x:33%;--y:70%;--dx:-110;--dy:90;--r:-35;--s:.8;--t:9s;width:clamp(34px,5vw,66px)"><use href="#hielo"/></svg>
+        </div>
+
+        <div class="portada__texto">
+          <span class="etiqueta">Café de especialidad · Panamá</span>
+          <p>Bienvenida a la experiencia. Explora el sitio o crea tu cuenta y pide a tu manera.</p>
+          <div class="fila"><button class="btn btn--primario" id="btnVerSitio" type="button">Ver sitio</button><a class="btn btn--borde" href="registro.html">Registrarme y pedir</a></div>
+        </div>
+
+        <aside class="portada__card" aria-label="Producto destacado">
+          <div class="portada__card-img" id="cardImg"></div>
+          <div><small>Favorito de la casa</small><strong>Latte de Vainilla</strong><span>$4.25</span></div>
+          <a class="btn btn--primario btn--chico" href="pedido.html?id=latte">Pedir</a>
+        </aside>
+        <button type="button" class="scroll-pista portada__pista" id="btnDesliza">Desliza o toca «Ver sitio» ↓</button>
+      </div>
+  </div>
+
+  <!-- NAVEGACIÓN -->
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <div class="nav__izq">
+      <button type="button" class="nav__atras" id="btnAtras" aria-label="Volver a la página anterior" title="Volver"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="index.html" class="nav__logo">ÁMBAR <b>CAFÉ</b></a>
+    </div>
+    <nav class="nav__links" id="navLinks" aria-label="Principal"><a href="index.html?portada" class="nav__portada">Portada</a><a href="index.html" class="activo" aria-current="page">Inicio</a><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+    <a class="btn btn--primario btn--chico" id="navCta" href="registro.html">Pedir ahora</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="contenido">
+    <!-- ESCENA CINEMATOGRÁFICA: se anima con el scroll -->
+    <section class="escena" id="escena">
+      <div class="escena__sticky">
+        <div class="escena__fondos" id="fondos"></div>
+        <div class="humo-capa" id="humoEscena" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="escena__foco"></div>
+        <div class="vapor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="escena__vineta"></div>
+
+        <article class="capitulo activo" data-i="0">
+          <span class="etiqueta">01 — Ámbar Café</span>
+          <h2 class="titular" data-texto="EL ARTE DEL CAFÉ."></h2>
+          <p>Un café esculpido por el tueste y la intención. Desplázate para comenzar la experiencia.</p>
+          <a class="btn btn--primario" href="menu.html">Ver el menú</a>
+        </article>
+        <article class="capitulo" data-i="1">
+          <span class="etiqueta">02 — Origen</span>
+          <h2 class="titular" data-texto="CADA GRANO, CONSIDERADO."></h2>
+          <p>Trabajamos con fincas de altura y tostamos cada semana. Lo que llega a tu taza tiene historia, aroma y propósito.</p>
+        </article>
+        <article class="capitulo" data-i="2">
+          <span class="etiqueta">03 — Proceso</span>
+          <h2 class="titular" data-texto="HECHO A TU MANERA."></h2>
+          <p>Elige el grano, la leche, el dulzor y la temperatura. Personaliza tu receta y mira el tiempo estimado antes de pedir.</p>
+        </article>
+        <article class="capitulo" data-i="3">
+          <span class="etiqueta">04 — Tu turno</span>
+          <h2 class="titular" data-texto="TU TURNO, BARISTA."></h2>
+          <p>Crea tu cuenta, arma tu bebida y recógela fresca. Sin filas, sin adivinar.</p>
+          <div class="fila">
+            <a class="btn btn--primario" href="registro.html">Crear cuenta y pedir</a>
+            <a class="btn btn--borde" href="menu.html">Explorar menú</a>
+          </div>
+        </article>
+
+        <div class="hud" aria-hidden="true">
+          <small>TEMPERATURA DE EXTRACCIÓN</small>
+          <strong><span id="hudTemp">20</span>°C</strong>
+        </div>
+        <div class="puntos-fondo" id="puntosFondo" role="group" aria-label="Imágenes de portada" hidden></div>
+        <div class="progreso" aria-hidden="true"><i id="progresoBarra"></i></div>
+        <div class="scroll-pista" id="pista">Desplaza para explorar ↓</div>
+      </div>
+    </section>
+
+    <!-- LOS NÚMEROS -->
+    <section class="numeros reveal">
+      <span class="etiqueta">05 — Los números</span>
+      <h2 class="titular titular--chico">LA TAZA, EN CIFRAS.</h2>
+      <div class="numeros__grid">
+        <div><strong data-cuenta="12">0</strong><span>Orígenes seleccionados</span></div>
+        <div><strong data-cuenta="93" data-sufijo="°C">0</strong><span>Temperatura ideal del agua</span></div>
+        <div><strong data-cuenta="28" data-sufijo=" s">0</strong><span>Extracción del espresso</span></div>
+        <div><strong data-cuenta="100" data-sufijo="%">0</strong><span>Tostado cada semana</span></div>
+      </div>
+    </section>
+
+    <!-- DESTACADOS -->
+    <section class="destacados reveal">
+      <span class="etiqueta">06 — Favoritos</span>
+      <h2 class="titular titular--chico">LO MÁS PEDIDO.</h2>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <a class="tarjeta__enlace" href="producto.html?id=espresso"><div class="tarjeta__img" style="--foto:url('../img/espresso.jpeg'),url('../img/espresso.svg')"></div>
+          <h3>Espresso Ámbar</h3></a><p>Notas de cacao y caramelo. Intenso y limpio.</p><span class="precio">$2.50</span>
+        </article>
+        <article class="tarjeta">
+          <a class="tarjeta__enlace" href="producto.html?id=flatwhite"><div class="tarjeta__img" style="--foto:url('../img/flatwhite.jpeg'),url('../img/flatwhite.svg')"></div>
+          <h3>Flat White</h3></a><p>Doble shot con leche sedosa y microespuma.</p><span class="precio">$4.00</span>
+        </article>
+        <article class="tarjeta">
+          <a class="tarjeta__enlace" href="producto.html?id=coldbrew"><div class="tarjeta__img" style="--foto:url('../img/coldbrew.jpeg'),url('../img/coldbrew.svg')"></div>
+          <h3>Cold Brew</h3></a><p>Extracción en frío de 18 horas. Suave y dulce.</p><span class="precio">$4.50</span>
+        </article>
+      </div>
+      <p class="centro-txt"><a class="btn btn--borde" href="menu.html">Ver menú completo</a></p>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta reveal">
+      <span class="etiqueta">07 — Tu pedido</span>
+      <h2 class="titular">¿LISTA PARA TU PRIMER CAFÉ?</h2>
+      <p>Regístrate, personaliza tu receta y sigue el tiempo estimado de tu pedido.</p>
+      <a class="btn btn--primario" href="registro.html">Registrarme y pedir</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div><span class="nav__logo">ÁMBAR <b>CAFÉ</b></span><p>Café de especialidad, tostado cada semana.</p></div>
+    <div class="pie__col"><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="registro.html">Mi cuenta</a></div>
+    <small>KEILA HURTADO · CRISTIAN MADRID · Panamá, 2026</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/fondos.js"></script>
+  <script src="js/inicio.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/portada.js"></script>
+</body>
+</html>

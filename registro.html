@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta — Ámbar Café</title>
+  <meta name="description" content="Crea tu cuenta o inicia sesión en Ámbar Café para hacer tus pedidos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="nav" id="nav">
+    <div class="nav__izq">
+      <button type="button" class="nav__atras" id="btnAtras" aria-label="Volver a la página anterior" title="Volver"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a href="index.html" class="nav__logo">ÁMBAR <b>CAFÉ</b></a>
+    </div>
+    <nav class="nav__links" id="navLinks" aria-label="Principal"><a href="index.html?portada" class="nav__portada">Portada</a><a href="index.html">Inicio</a><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+    <a class="btn btn--primario btn--chico" id="navCta" href="registro.html">Pedir ahora</a>
+    <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="contenido">
+    <section class="pagina-hero pagina-hero--chico">
+      <span class="etiqueta">Mi cuenta</span>
+      <h1 class="titular" data-texto="ÚNETE A ÁMBAR."></h1>
+    </section>
+    <section class="seccion centro">
+      <div class="panel panel--angosto" id="vistaForm">
+        <div class="tabs" role="tablist">
+          <button class="tab activo" role="tab" data-tab="registro" aria-selected="true">Crear cuenta</button>
+          <button class="tab" role="tab" data-tab="login" aria-selected="false">Iniciar sesión</button>
+        </div>
+        <form id="formRegistro" novalidate>
+          <div class="campo"><label for="rNombre">Nombre completo</label><input id="rNombre" autocomplete="name"><small class="error" id="eNombre" role="alert"></small></div>
+          <div class="campo"><label for="rCorreo">Correo</label><input id="rCorreo" type="email" autocomplete="email"><small class="error" id="eCorreo" role="alert"></small></div>
+          <div class="campo"><label for="rClave">Contraseña</label><input id="rClave" type="password" autocomplete="new-password"><small class="error" id="eClave" role="alert"></small></div>
+          <div class="campo"><label for="rClave2">Repite la contraseña</label><input id="rClave2" type="password" autocomplete="new-password"><small class="error" id="eClave2" role="alert"></small></div>
+          <div class="campo campo--check"><label><input type="checkbox" id="rTerm"> Acepto los términos y la política de privacidad</label><small class="error" id="eTerm" role="alert"></small></div>
+          <button class="btn btn--primario btn--ancho" type="submit">Crear cuenta y pedir</button>
+        </form>
+        <form id="formLogin" hidden novalidate>
+          <div class="campo"><label for="lCorreo">Correo</label><input id="lCorreo" type="email" autocomplete="email"></div>
+          <div class="campo"><label for="lClave">Contraseña</label><input id="lClave" type="password" autocomplete="current-password"><small class="error" id="eLogin" role="alert"></small></div>
+          <button class="btn btn--primario btn--ancho" type="submit">Entrar</button>
+        </form>
+        <p class="nota">Demo académica: las cuentas se guardan solo en este navegador.</p>
+      </div>
+      <div class="panel panel--angosto" id="vistaSesion" hidden>
+        <h2 class="titular titular--chico">HOLA, <span id="nombreSesion"></span>.</h2>
+        <p class="texto" id="correoSesion"></p>
+        <div class="fila"><a class="btn btn--primario" href="pedido.html">Hacer un pedido</a><a class="btn btn--borde" href="cuenta.html">Mi perfil</a><button class="btn btn--borde" id="btnSalir" type="button">Cerrar sesión</button></div>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div><span class="nav__logo">ÁMBAR <b>CAFÉ</b></span><p>Café de especialidad, tostado cada semana.</p></div>
+    <div class="pie__col"><a href="menu.html">Menú</a><a href="promociones.html">Promociones</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="registro.html">Mi cuenta</a></div>
+    <small>KEILA HURTADO · CRISTIAN MADRID · Panamá, 2026</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>
